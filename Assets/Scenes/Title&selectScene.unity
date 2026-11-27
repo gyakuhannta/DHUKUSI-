@@ -1429,6 +1429,7 @@ GameObject:
   - component: {fileID: 1707642012}
   - component: {fileID: 1707642011}
   - component: {fileID: 1707642010}
+  - component: {fileID: 1707642013}
   m_Layer: 0
   m_Name: BGMbox
   m_TagString: Untagged
@@ -1561,6 +1562,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1707642013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707642009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fad813260b3e1aa438fc5426271da698, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  audioSource: {fileID: 1707642010}
+  normalBgm: {fileID: 0}
+  battleBgm: {fileID: 0}
 --- !u!1 &1721311870
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +1767,8 @@ MonoBehaviour:
   targetCamera: {fileID: 961739752}
   cameraTarget: {fileID: 1134665346}
   cameraMoveDuration: 2
+  bgmAudioSource: {fileID: 1707642010}
+  nextBgmClip: {fileID: 8300000, guid: 53c13a60d429c9243af999a7be14fa9e, type: 3}
   minHoldDuration: 0.3
   cancelHoldDuration: 3
   holdProgressImage: {fileID: 0}

@@ -60,6 +60,11 @@ public class AlphaGameFlow : MonoBehaviour
     [SerializeField] private Color offColor = new Color(0.25f, 0.25f, 0.25f, 0.8f);
     [SerializeField] private Color lifeColor = new Color32(0xe5, 0x39, 0x35, 0xff);   // 残っているライフは赤
 
+    [Header("BGM設定")] // ★追加
+    [SerializeField] private AudioSource bgmSource;   // ★追加：BGMを鳴らすAudioSource
+    [SerializeField] private AudioClip koushuBgm;     // ★追加：攻守決めフェーズのBGM（空欄なら変えない）
+    [SerializeField] private AudioClip battleBgm;     // ★追加：戦闘フェーズのBGM
+
     private FieldInfo playerLifeField, enemyLifeField;
     private MethodInfo playerUpdateText, enemyUpdateText;
     private FieldInfo enemyResultTextField;
@@ -111,6 +116,8 @@ public class AlphaGameFlow : MonoBehaviour
         if (DhukusiInput.Instance != null) DhukusiInput.Instance.Phase = DhukusiInput.InputPhase.None;
         if (battleCanvas != null) battleCanvas.SetActive(false);
         ui.ShowPhase(PhaseUIManager.UIPhase.KoushuSelect);
+
+        PlayBgm(koushuBgm);
         UpdateHud();
     }
 
@@ -165,6 +172,8 @@ public class AlphaGameFlow : MonoBehaviour
         inBattle = true; InBattle = true;
         setEnding = false;
         if (DhukusiInput.Instance != null) DhukusiInput.Instance.Phase = DhukusiInput.InputPhase.Select;
+
+        PlayBgm(battleBgm);
 
         if (!playerFirst && enemyAttack != null) enemyAttack.StartEnemyAttack();   // 後攻なら敵の攻撃から
         UpdateHud();
@@ -289,5 +298,14 @@ public class AlphaGameFlow : MonoBehaviour
         enemyLifeField.SetValue(enemy, en);
         playerUpdateText?.Invoke(player, null);
         enemyUpdateText?.Invoke(enemy, null);
+    }
+
+    private void PlayBgm(AudioClip clip)
+    {
+        if (bgmSource == null || clip == null) return;
+        if (bgmSource.clip == clip && bgmSource.isPlaying) return; // すでに同じ曲が流れていれば何もしない
+
+        bgmSource.clip = clip;
+        bgmSource.Play();
     }
 }

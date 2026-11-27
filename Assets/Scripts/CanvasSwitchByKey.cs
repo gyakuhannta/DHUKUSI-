@@ -22,6 +22,13 @@ public class CanvasSwitchByKey : MonoBehaviour
     [Header("カメラ移動時間")]
     [SerializeField] private float cameraMoveDuration = 1f;
 
+    [Header("--- BGM設定 ---")] // ★追加
+    [Tooltip("BGMを再生しているAudioSource")] // ★追加
+    [SerializeField] private AudioSource bgmAudioSource; // ★追加
+
+    [Tooltip("Canvas切り替え後に流すBGM")] // ★追加
+    [SerializeField] private AudioClip nextBgmClip; // ★追加
+
     [Header("--- 長押し判定設定 ---")]
     [Tooltip("入力を受け付ける最小の押し込み時間（秒）")]
     [SerializeField] private float minHoldDuration = 0.3f;
@@ -55,7 +62,9 @@ public class CanvasSwitchByKey : MonoBehaviour
 
     private void Update()
     {
-        
+        // 二重実行防止（元のコードの変数を活かしています）
+        if (isSwitched) return;
+
         // --- ゲームパッド（下ボタン：buttonSouth）の長押し判定処理 ---
         if (Gamepad.current != null)
         {
@@ -87,7 +96,7 @@ public class CanvasSwitchByKey : MonoBehaviour
                 }
             }
 
-            // 下ボタンが離された瞬間（※ここを buttonSouth に修正）
+            // 下ボタンが離された瞬間
             if (Gamepad.current.buttonSouth.wasReleasedThisFrame)
             {
                 if (isHolding)
@@ -106,7 +115,6 @@ public class CanvasSwitchByKey : MonoBehaviour
                 }
             }
         }
-
     }
 
     private void ResetHoldState()
@@ -137,6 +145,16 @@ public class CanvasSwitchByKey : MonoBehaviour
         if (controller != null)
         {
             controller.SetActive(true);
+        }
+
+        // ★追加：BGMの切り替え処理
+        if (bgmAudioSource != null && nextBgmClip != null)
+        {
+            if (bgmAudioSource.clip != nextBgmClip)
+            {
+                bgmAudioSource.clip = nextBgmClip;
+                bgmAudioSource.Play();
+            }
         }
 
         if (targetCamera != null && cameraTarget != null && !isMovingCamera)
