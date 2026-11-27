@@ -26,7 +26,7 @@ public class TimingCursor : MonoBehaviour
         if (position.x >= rightLimit)
         {
             position.x = rightLimit;
-            direction = -1f;
+            
         }
         else if (position.x <= leftLimit)
         {
