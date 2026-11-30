@@ -629,7 +629,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.05
+      value: -0.048834853
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -637,11 +637,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.76
+      value: -17.759615
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.16658454
+      value: -0.13734719
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalRotation.x
@@ -649,7 +649,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.9860272
+      value: -0.990523
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalRotation.z
@@ -661,7 +661,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -199.179
+      value: -195.789
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a187bfa914a46b49b8c8e35b352be9a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1674,7 +1674,8 @@ PrefabInstance:
       propertyPath: rightLimit
       value: 297
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5418111564147738485, guid: 588ee12029e6e6b48a6ecbab49373a6b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
