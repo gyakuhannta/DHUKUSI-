@@ -1062,7 +1062,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2038041472}
-  - component: {fileID: 2038041474}
   - component: {fileID: 2038041473}
   m_Layer: 0
   m_Name: GameManager
@@ -1098,30 +1097,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30d6c8bb4c58f8541b801725a6b0a7ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimingGameManager
-  timerText: {fileID: 0}
-  resultText: {fileID: 0}
-  startButton: {fileID: 0}
-  successWindow: 0.2
---- !u!114 &2038041474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2038041471}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: accd1eb61fd333540b637e0b4ef793dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackTimingController
-  timingBar: {fileID: 0}
-  cursor: {fileID: 0}
-  resultText: {fileID: 0}
-  timerText: {fileID: 0}
-  enemy: {fileID: 0}
-  speed: 300
-  leftLimit: -290
-  rightLimit: 290
+  timerText: {fileID: 52836246}
+  resultText: {fileID: 125233824}
+  startButton: {fileID: 1606786372}
   successWindow: 0.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
