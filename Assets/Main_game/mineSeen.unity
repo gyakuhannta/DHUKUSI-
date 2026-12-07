@@ -1611,6 +1611,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 493384447}
     - target: {fileID: 3349983265124269384, guid: 588ee12029e6e6b48a6ecbab49373a6b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3349983265124269384, guid: 588ee12029e6e6b48a6ecbab49373a6b, type: 3}
       propertyPath: timingBar
       value: 
       objectReference: {fileID: 835173350}
