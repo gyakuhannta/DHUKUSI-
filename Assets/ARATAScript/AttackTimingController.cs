@@ -41,12 +41,14 @@ public class AttackTimingController : MonoBehaviour
         if (position.x >= rightLimit)
         {
             position.x = rightLimit;
-            direction = -1f;
+            //direction = -1f;
+            JudgeAttack();
         }
         else if (position.x <= leftLimit)
         {
             position.x = leftLimit;
-            direction = 1f;
+            // direction = 1f;
+           
         }
 
         cursor.anchoredPosition = position;
