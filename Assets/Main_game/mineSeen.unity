@@ -751,7 +751,7 @@ GameObject:
   - component: {fileID: 643242214}
   - component: {fileID: 643242213}
   m_Layer: 0
-  m_Name: AlphaSystem
+  m_Name: GameSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1398,7 +1398,7 @@ GameObject:
   - component: {fileID: 1500858286}
   - component: {fileID: 1500858285}
   m_Layer: 0
-  m_Name: AlphaHUD
+  m_Name: GameHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
