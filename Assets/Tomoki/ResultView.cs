@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// 勝敗判定シーン（ResultScene）の表示
-///   もう一度プレイする → mineSeen ／ タイトルに戻る → Titl
+///   もう一度プレイする → mineSeen ／ タイトルに戻る → Title&selectScene（行き先は SelectManager の TwoChoiceSelector で決まる）
 ///   1人用： ResultView.ShowPvE(勝ったら true);
 ///   2人用： ResultView.ShowPvP(勝ったプレイヤー, 1Pのセット数, 2Pのセット数);
 ///   BGM：勝敗画面の曲を BgmPlayer で流す（戦闘の曲からクロスフェードでつながる）

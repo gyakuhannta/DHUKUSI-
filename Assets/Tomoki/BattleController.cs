@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
@@ -31,6 +32,11 @@ public class BattleController : MonoBehaviour
     [SerializeField] private GameObject selectPanel;
     [Tooltip("決定してから攻撃が始まるまで（点滅 0.1秒 × 2 × 4回）")]
     [SerializeField] private float decideDelay = 0.8f;
+
+    [Header("SE")]
+    [SerializeField] private AudioMixerGroup seOutput;   // Main Mixer の SE（音量の設定がきくように）
+    [Tooltip("デュクシ繰り出し（モワーン）。攻撃で技を決めたときと、攻撃のボタンを押したときに鳴る")]
+    [SerializeField] private AudioClip dukushiSe;
 
     [Header("表示")]
     [SerializeField] private Text costText;
@@ -568,6 +574,7 @@ public class BattleController : MonoBehaviour
     private IEnumerator Decide(DhukusiInput.DhukusiType type)
     {
         deciding = true;
+        SePlayer.Play(dukushiSe, seOutput);   // デュクシ選択フェーズ（攻撃側）
         attackType = System.Array.IndexOf(ZoneTypes, type);
         // 点滅中は入力しない
         DhukusiInput.Instance.Phase = DhukusiInput.InputPhase.None;
@@ -588,7 +595,11 @@ public class BattleController : MonoBehaviour
     //マウスの左クリック
     private void OnTiming()
     {
-        if (IsAttacking()) StartCoroutine(AttackClick());
+        if (IsAttacking())
+        {
+            if (!attackClicking) SePlayer.Play(dukushiSe, seOutput);   // デュクシ繰り出しフェーズ（攻撃側）
+            StartCoroutine(AttackClick());
+        }
         else StartCoroutine(Click());
     }
 

@@ -12,10 +12,10 @@ using UnityEngine.UI;
 /// メニュー「DHUKUSI → 勝敗判定シーンを作る」
 ///  ・Assets/Main_game/ResultScene.unity を作る
 ///  ・ボタンの選択は TwoChoiceSelector を使う（操作もタイトルのモード選択と同じ）
-///      もう一度プレイする → mineSeen ／ タイトルに戻る → Titl
+///      もう一度プレイする → mineSeen ／ タイトルに戻る → Title&selectScene
 ///  ・ほかの人のスクリプトやシーンには一切さわらない
 ///  ・試合が終わったら ResultView.ShowPvE(勝ったら true) を呼べば、このシーンに移る
-///  ・Titl / mineSeen / ResultScene を Build Settings に追加する
+///  ・Title&selectScene / mineSeen / ResultScene を Build Settings に追加する
 ///  ・もう一度押すと作り直す
 /// </summary>
 public static class DhukusiResultSceneBuilder
@@ -23,7 +23,7 @@ public static class DhukusiResultSceneBuilder
     const string Folder     = "Assets/Main_game/";
     const string ScenePath  = Folder + ResultView.SceneName + ".unity";
     const string MainScene  = "mineSeen";
-    const string TitleScene = "Titl";
+    const string TitleScene = "Title&selectScene";   // タイトル（Assets/Scenes にある）
     const string FontPath   = "Assets/Fonts/DelaSukoGothicOne-R.ttf";
     const string FingerPath = "Assets/Tomoki/Images/Choose_finger.png";
 
@@ -82,7 +82,7 @@ public static class DhukusiResultSceneBuilder
 
         EditorSceneManager.SaveScene(scene, ScenePath);
 
-        AddToBuildSettings(Folder + TitleScene + ".unity");
+        AddToBuildSettings("Assets/Scenes/" + TitleScene + ".unity");
         AddToBuildSettings(Folder + MainScene + ".unity");
         AddToBuildSettings(ScenePath);
 

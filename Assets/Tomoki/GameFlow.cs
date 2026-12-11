@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 /// <summary>
@@ -65,6 +66,11 @@ public class GameFlow : MonoBehaviour
     [SerializeField] private AudioClip koushuBgm;     // ★追加：攻守決めフェーズのBGM（空欄なら変えない）
     [SerializeField] private AudioClip battleBgm;     // ★追加：戦闘フェーズのBGM
 
+    [Header("SE")]
+    [SerializeField] private AudioMixerGroup seOutput;    // Main Mixer の SE（音量の設定がきくように）
+    [SerializeField] private AudioClip koushuDecideSe;    // 攻守決めで選んだとき（カッコイイ重い打撃音）
+    [SerializeField] private AudioClip koushuResultSe;    // 先攻・後攻の発表（和太鼓 ドドン）
+
     private FieldInfo playerLifeField, enemyLifeField;
     private MethodInfo playerUpdateText, enemyUpdateText;
     private FieldInfo enemyResultTextField;
@@ -123,6 +129,7 @@ public class GameFlow : MonoBehaviour
 
     private void OnKoushuDecided(int p, int mine)
     {
+        SePlayer.Play(koushuDecideSe, seOutput);
         StartCoroutine(KoushuBattle(mine));
     }
 
@@ -140,6 +147,7 @@ public class GameFlow : MonoBehaviour
 
         int result = Judge(mine, cpu);   // 1 = 勝ち, -1 = 負け, 0 = あいこ
         if (resultLabel != null) resultLabel.text = result > 0 ? "先攻！" : result < 0 ? "後攻…" : "あいこ！もう一度";
+        SePlayer.Play(koushuResultSe, seOutput);
         Debug.Log($"[流れ] 攻守決め：自分 {koushuNames[mine]} / 相手 {koushuNames[cpu]} → {(result > 0 ? "先攻" : result < 0 ? "後攻" : "あいこ")}");
 
         yield return new WaitForSeconds(resultSeconds);

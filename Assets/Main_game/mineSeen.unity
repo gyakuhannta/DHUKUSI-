@@ -873,6 +873,9 @@ MonoBehaviour:
   bgmSource: {fileID: 900216320}
   koushuBgm: {fileID: 8300000, guid: 53c13a60d429c9243af999a7be14fa9e, type: 3}
   battleBgm: {fileID: 8300000, guid: 0546e8312111b0d479239a56ad5b9613, type: 3}
+  seOutput: {fileID: -5959164109468126240, guid: 5ee96b90b2400e446bc9eb551acc3bc6, type: 2}
+  koushuDecideSe: {fileID: 8300000, guid: 7d6da84783844354e9964002fa0b224c, type: 3}
+  koushuResultSe: {fileID: 8300000, guid: 615e21dc62b059b4ba238c67869dc226, type: 3}
 --- !u!114 &643242214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -889,6 +892,8 @@ MonoBehaviour:
   timingBar: {fileID: 835173350}
   selectPanel: {fileID: 170163554}
   decideDelay: 0.8
+  seOutput: {fileID: -5959164109468126240, guid: 5ee96b90b2400e446bc9eb551acc3bc6, type: 2}
+  dukushiSe: {fileID: 8300000, guid: 9729e1a6fa01e354794c6a1b09d6e5d5, type: 3}
   costText: {fileID: 0}
   messageText: {fileID: 309193000}
   messageSeconds: 1.5
