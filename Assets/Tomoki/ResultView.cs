@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -7,6 +8,7 @@ using UnityEngine.UI;
 ///   もう一度プレイする → mineSeen ／ タイトルに戻る → Titl
 ///   1人用： ResultView.ShowPvE(勝ったら true);
 ///   2人用： ResultView.ShowPvP(勝ったプレイヤー, 1Pのセット数, 2Pのセット数);
+///   BGM：勝敗画面の曲を BgmPlayer で流す（戦闘の曲からクロスフェードでつながる）
 /// </summary>
 public class ResultView : MonoBehaviour
 {
@@ -14,6 +16,10 @@ public class ResultView : MonoBehaviour
 
     [SerializeField] private Text resultText;
     [SerializeField] private Text subText;
+
+    [Header("BGM")]
+    [SerializeField] private AudioClip bgm;               // 勝敗画面の BGM
+    [SerializeField] private AudioMixerGroup bgmOutput;   // Main Mixer の BGM（音量の設定がきくように）
 
     private static string mainMessage = "勝利！";
     private static string subMessage = "";
@@ -42,5 +48,6 @@ public class ResultView : MonoBehaviour
     {
         if (resultText != null) resultText.text = mainMessage;
         if (subText != null) subText.text = subMessage;
+        if (bgm != null) BgmPlayer.Play(bgm, bgmOutput);
     }
 }

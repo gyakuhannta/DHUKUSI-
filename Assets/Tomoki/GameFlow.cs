@@ -300,12 +300,11 @@ public class GameFlow : MonoBehaviour
         enemyUpdateText?.Invoke(enemy, null);
     }
 
+    // BGM は BgmPlayer で流す（同じ曲なら切らない、違う曲ならクロスフェード、シーンが変わってもつなぐ）
+    //  出す先は bgmSource と同じミキサー（Main Mixer の BGM）なので、音量の設定もきく
     private void PlayBgm(AudioClip clip)
     {
-        if (bgmSource == null || clip == null) return;
-        if (bgmSource.clip == clip && bgmSource.isPlaying) return; // すでに同じ曲が流れていれば何もしない
-
-        bgmSource.clip = clip;
-        bgmSource.Play();
+        if (clip == null) return;   // 空欄なら変えない
+        BgmPlayer.Play(clip, bgmSource != null ? bgmSource.outputAudioMixerGroup : null);
     }
 }

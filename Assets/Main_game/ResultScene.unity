@@ -748,6 +748,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResultView
   resultText: {fileID: 2076351578}
   subText: {fileID: 1042861217}
+  bgm: {fileID: 8300000, guid: 5a9da158c80ea0a4f8a95f4c6844f6f5, type: 3}
+  bgmOutput: {fileID: -2939044307649027942, guid: 5ee96b90b2400e446bc9eb551acc3bc6, type: 2}
 --- !u!114 &1219879329
 MonoBehaviour:
   m_ObjectHideFlags: 0

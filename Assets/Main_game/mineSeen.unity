@@ -871,7 +871,7 @@ MonoBehaviour:
   offColor: {r: 0.25, g: 0.25, b: 0.25, a: 0.8}
   lifeColor: {r: 0.8980392, g: 0.22352941, b: 0.20784314, a: 1}
   bgmSource: {fileID: 900216320}
-  koushuBgm: {fileID: 0}
+  koushuBgm: {fileID: 8300000, guid: 53c13a60d429c9243af999a7be14fa9e, type: 3}
   battleBgm: {fileID: 8300000, guid: 0546e8312111b0d479239a56ad5b9613, type: 3}
 --- !u!114 &643242214
 MonoBehaviour:
