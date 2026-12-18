@@ -1381,6 +1381,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1140288500}
     m_Modifications:
     - target: {fileID: 814244509338534237, guid: e70dd3d3c087da84abcef411c68f1216, type: 3}
+      propertyPath: prewarm
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 814244509338534237, guid: e70dd3d3c087da84abcef411c68f1216, type: 3}
       propertyPath: VelocityModule.enabled
       value: 0
       objectReference: {fileID: 0}
